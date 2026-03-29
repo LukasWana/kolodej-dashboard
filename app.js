@@ -3,7 +3,112 @@ const repo = 'openclaw-Kolodej-backup';
 const repoCard = document.getElementById('repo-card');
 const skillsCard = document.getElementById('skills-card');
 const activityCard = document.getElementById('activity-card');
+const modelsCard = document.getElementById('models-card');
+const clawbotCard = document.getElementById('clawbot-card');
 const readmeCard = document.getElementById('readme-card');
+
+const modelGroups = [
+  {
+    title: 'MiniMax',
+    items: ['MiniMax M2.7', 'MiniMax M2.7 Highspeed']
+  },
+  {
+    title: 'Groq',
+    items: ['Llama 3.3 70B', 'Llama 3.1 8B Instant', 'Qwen QwQ 32B']
+  },
+  {
+    title: 'Z.ai (Coding)',
+    items: ['GLM-5', 'GLM-5.1', 'GLM-4.7', 'GLM-4.7 Flash']
+  },
+  {
+    title: 'OpenRouter',
+    items: ['NVIDIA Nemotron 3 Super', 'GPT-4o', 'Claude 3.5 Sonnet', 'Llama 3.3 70B']
+  }
+];
+
+const clawbotGroups = [
+  {
+    title: 'Core skills',
+    items: [
+      'design-bot – typography, UI/UX, barvy, marketing, reklama (nový!)',
+      'color-expert – color theory, palety, barevné prostory',
+      'marketing-psychology – 70+ mentálních modelů pro marketing',
+      'pricing-strategy – pricing, freemium, monetizace',
+      'bible-qa – bible otázky a kontext',
+      'weather – počasí (wttr.in / Open-Meteo)',
+      'sonoscli – ovládání Sonos reproduktorů',
+      'healthcheck – bezpečnostní audit, hardening',
+      'node-connect – diagnostika připojení (Android/iOS)',
+      'skill-vetter – bezpečnostní kontrola nových skills',
+      'self-improvement – learnings, chyby, opravy'
+    ]
+  },
+  {
+    title: 'Informace & vyhledávání',
+    items: [
+      'Vyhledavani na webu (aktuality, produkty, srovnani)',
+      'Finance (akcie, zpravy, predikce, sentiment)',
+      'Pocasi',
+      'Shruti URL, PDF, videi, dokumentu',
+      'Bible proroctvi, duchovni temata'
+    ]
+  },
+  {
+    title: 'Pravidelné služby',
+    items: [
+      'Kontrola e-mailu (pani ucetni)',
+      'Kontrola kalendare',
+      'Sledovani pocasi'
+    ]
+  },
+  {
+    title: 'Kontakt s druhými',
+    items: ['Telegram (Martinka)', 'Co potrebujes preposlat nebo zprostredkovat']
+  },
+  {
+    title: 'Copywriting & texty',
+    items: [
+      'Marketingove texty, reklamy',
+      'Psychologie v marketingu',
+      'Cenove strategie',
+      'Psani a uprava textu'
+    ]
+  },
+  {
+    title: 'Tvoření & design',
+    items: [
+      'UI/UX design navrhy',
+      'Barvy a barevna schemata',
+      'Prezentace (PPT)',
+      'Prace s obrazky (generovani, upravy)'
+    ]
+  },
+  {
+    title: 'Programování & technické',
+    items: [
+      'Psani a uprava kodu',
+      'Automatizace ukolu',
+      'Sprava souboru a dat'
+    ]
+  },
+  {
+    title: 'Hudba',
+    items: [
+      'Spotify ovladani',
+      'Sonos reproduktory',
+      'Analyza audio souboru (spektrogramy)',
+      'Video frame extraction'
+    ]
+  },
+  {
+    title: 'Specialni',
+    items: [
+      'Deep research (hloubkovy vyzkum)',
+      'Overovani faktu a zdroju',
+      'Mentalni modely pro rozhodovani'
+    ]
+  }
+];
 
 const createElement = (tag, props = {}, ...children) => {
   const el = document.createElement(tag);
@@ -89,6 +194,32 @@ const renderReadme = (readmeHtml) => {
   readmeCard.appendChild(wrapper);
 };
 
+const renderModels = () => {
+  modelsCard.innerHTML = '';
+  const total = modelGroups.reduce((count, group) => count + group.items.length, 0);
+  const header = createElement('p', {}, `Celkem: ${total} modelů 📊`);
+  const groups = modelGroups.map(group => createElement(
+    'div', { className: 'model-group' },
+    createElement('h3', {}, group.title),
+    createElement('ul', { className: 'model-list' }, group.items.map(item => createElement('li', {}, item)))
+  ));
+  modelsCard.appendChild(header);
+  groups.forEach(group => modelsCard.appendChild(group));
+};
+
+const renderClawbot = () => {
+  clawbotCard.innerHTML = '';
+  const total = clawbotGroups.reduce((count, group) => count + group.items.length, 0);
+  const header = createElement('p', {}, `Clawbot celkem: ${total} položek`);
+  const groups = clawbotGroups.map(group => createElement(
+    'div', { className: 'model-group' },
+    createElement('h3', {}, group.title),
+    createElement('ul', { className: 'model-list' }, group.items.map(item => createElement('li', {}, item)))
+  ));
+  clawbotCard.appendChild(header);
+  groups.forEach(group => clawbotCard.appendChild(group));
+};
+
 const loadDashboard = async () => {
   try {
     const repoData = await fetchJson(`https://api.github.com/repos/${owner}/${repo}`);
@@ -102,6 +233,8 @@ const loadDashboard = async () => {
 
     renderSkills(languages, topicsData.names);
     renderActivity(commitsData);
+    renderModels();
+    renderClawbot();
 
     const readmeData = await fetchJson(`https://api.github.com/repos/${owner}/${repo}/readme`);
     const decoded = atob(readmeData.content.replace(/\s/g, ''));

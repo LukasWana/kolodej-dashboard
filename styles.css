@@ -97,6 +97,30 @@ main {
   margin: 0 0 12px;
 }
 
+.model-group {
+  margin-top: 16px;
+}
+
+.model-group h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #cbd5e1;
+}
+
+.model-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.model-list li {
+  background: #111827;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #e2e8f0;
+}
 code {
   background: #020617;
   padding: 2px 6px;
